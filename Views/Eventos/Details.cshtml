@@ -1,0 +1,37 @@
+﻿@model SistemaReservaciones.Models.Eventos
+@{
+    ViewData["Title"] = "Detalles del Evento";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-indigo text-white">
+                    <h4 class="mb-0">Detalles del Evento</h4>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Nombre)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Nombre)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Descripcion)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Descripcion)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Fecha)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Fecha)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Ubicacion)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Ubicacion)</dd>
+                    </dl>
+
+                    <div class="d-flex gap-2">
+                        <a asp-action="Edit" asp-route-id="@Model?.EventoId" class="btn btn-indigo">Editar</a>
+                        <a asp-action="Index" class="btn btn-outline-indigo">Volver al Listado</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

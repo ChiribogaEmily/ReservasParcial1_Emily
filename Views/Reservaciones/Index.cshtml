@@ -1,0 +1,44 @@
+﻿@model IEnumerable<SistemaReservaciones.Models.Reservacion>
+@{
+    ViewData["Title"] = "Reservaciones";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-indigo">Lista de Reservaciones</h2>
+        <a asp-action="Create" class="btn btn-indigo">Crear Nueva Reservación</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="bg-indigo text-white">
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.FechaReservacion)</th>
+                            <th>@Html.DisplayNameFor(model => model.Evento)</th>
+                            <th>@Html.DisplayNameFor(model => model.Cliente)</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.FechaReservacion)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Evento.Nombre)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Cliente.Nombre) @Html.DisplayFor(modelItem => item.Cliente.Apellido)</td>
+                                <td class="text-center">
+                                    <a asp-action="Details" asp-route-id="@item.ReservacionId" class="btn btn-sm btn-outline-indigo">Ver</a>
+                                    <a asp-action="Edit" asp-route-id="@item.ReservacionId" class="btn btn-sm btn-indigo">Editar</a>
+                                    <a asp-action="Delete" asp-route-id="@item.ReservacionId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

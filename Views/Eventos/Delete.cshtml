@@ -1,0 +1,44 @@
+﻿@model SistemaReservaciones.Models.Eventos
+@{
+    ViewData["Title"] = "Eliminar Evento";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Eliminar Evento</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <strong>¿Está seguro que desea eliminar este evento?</strong>
+                    </div>
+
+                    <dl class="row">
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Nombre)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Nombre)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Descripcion)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Descripcion)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Fecha)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Fecha)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Ubicacion)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Ubicacion)</dd>
+                    </dl>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="EventoId" />
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-danger">Eliminar</button>
+                            <a asp-action="Index" class="btn btn-outline-indigo">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

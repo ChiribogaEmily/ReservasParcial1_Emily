@@ -1,0 +1,41 @@
+﻿@model SistemaReservaciones.Models.Reservacion
+@{
+    ViewData["Title"] = "Eliminar Reservación";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Eliminar Reservación</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <strong>¿Está seguro que desea eliminar esta reservación?</strong>
+                    </div>
+
+                    <dl class="row">
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FechaReservacion)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.FechaReservacion)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Evento)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Evento.Nombre)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Cliente)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Cliente.Nombre) @Html.DisplayFor(model => model.Cliente.Apellido)</dd>
+                    </dl>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="ReservacionId" />
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-danger">Eliminar</button>
+                            <a asp-action="Index" class="btn btn-outline-indigo">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
